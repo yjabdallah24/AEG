@@ -1,0 +1,11 @@
+
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const menuBtn=$('.menu-btn'), nav=$('.nav-links'); if(menuBtn){menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));}
+$$('.nav-drop>button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12}); $$('.reveal').forEach(el=>obs.observe(el));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-3px)`});card.addEventListener('mouseleave',()=>card.style.transform='')});
+const counters=$$('[data-count]'); const cobs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=Number(el.dataset.count),suffix=el.dataset.suffix||'';let s=0,st=performance.now();function tick(t){let p=Math.min(1,(t-st)/900);el.textContent=Math.round(end*p)+suffix;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);cobs.unobserve(el)}),{threshold:.5});counters.forEach(e=>cobs.observe(e));
+const glow=$('.glow'); if(glow && matchMedia('(pointer:fine)').matches){document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'})}
+$$('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>{const d=document.getElementById(btn.dataset.modal); if(d?.showModal)d.showModal()}));$$('.modal-close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));$$('dialog').forEach(d=>d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
+$$('.branch-pin').forEach(pin=>pin.addEventListener('mouseenter',()=>{const h=$('#branch-name'),p=$('#branch-copy'); if(h)h.textContent=pin.dataset.city;if(p)p.textContent=pin.dataset.copy}));
+const form=$('#contactForm');if(form){form.addEventListener('submit',e=>{e.preventDefault();$('#formStatus').textContent='Your message is ready to be connected to your preferred form/email service. The front-end is working; final delivery needs the production form endpoint.'})}
